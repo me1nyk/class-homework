@@ -43,24 +43,29 @@ class Book:
     default_genre = "Unknown"
 
     def __init__(self, title, author, year, genre=None):
-        # YOUR CODE HERE
-        pass
+        self.title = title
+        self.author = author
+        self.year = year
+        if genre is  None:
+            self.genre = Book.default_genre
+        else:
+            self.genre = genre
+        Book.total_books += 1
+
 
     @classmethod
     def from_string(cls, book_string):
-        # YOUR CODE HERE
-        pass
+        title, author, year = book_string.split(",")
+        return cls(title, author, int(year))
 
     @classmethod
     def get_total(cls):
-        # YOUR CODE HERE
-        pass
+        return Book.total_books
 
     @classmethod
     def set_default_genre(cls, genre):
-        # YOUR CODE HERE
-        pass
+        Book.default_genre = genre
 
     def __str__(self):
-        # YOUR CODE HERE
-        pass
+        return f"{self.title} by {self.author} ({self.year}) [{self.genre}]"
+
