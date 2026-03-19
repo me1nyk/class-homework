@@ -55,43 +55,68 @@ class Rectangle:
     """
 
     def __init__(self, width, height):
-        # YOUR CODE HERE
-        pass
+        self.width = width
+        self.height = height
+        if width <= 0 or height <= 0:
+            raise ValueError("Width and height must be positive")
+
+
 
     def area(self):
+        return self.width * self.height
         # YOUR CODE HERE
         pass
 
     def perimeter(self):
+        return 2*(self.width + self.height)
         # YOUR CODE HERE
         pass
 
     def is_square(self):
+        if self.width == self.height:
+            return True
+        else:
+            return False
         # YOUR CODE HERE
         pass
 
     @staticmethod
     def validate(width, height):
+        if width >0 and height > 0:
+            return True
+        else:
+            return False
         # YOUR CODE HERE
         pass
 
     @staticmethod
     def from_area_and_ratio(area, ratio):
+        height = sqrt(area / ratio)
+        width = height * ratio
+        return Rectangle(width, height)
         # YOUR CODE HERE
         pass
 
     def __str__(self):
+        return f"Rectangle(width={self.width}, height={self.height})"
         # YOUR CODE HERE
         pass
 
     def __eq__(self, other):
+        if not(isinstance(other, Rectangle)):
+            return NotImplemented
+        return self.width * self.height == other.width * other.height
         # YOUR CODE HERE
         pass
 
     def __lt__(self, other):
+        if not(isinstance(other, Rectangle)):
+            return False
+        return (self.width, self.height) < (other.width, other.height)
         # YOUR CODE HERE
         pass
 
     def __add__(self, other):
+        return Rectangle(self.width + other.width, self.height + other.height)
         # YOUR CODE HERE
         pass
