@@ -54,44 +54,40 @@ class Rectangle:
                 new height = self.height + other.height
     """
 
-    def __init__(self, width, height):
-        # YOUR CODE HERE
-        pass
+    def __init__(self, width: float, height: float):
+        self.width = width
+        self.height = height
+        if width <= 0 or height <= 0: raise ValueError("Width and height must be positive")
 
-    def area(self):
-        # YOUR CODE HERE
-        pass
+    def area(self) -> float:
+        return self.width * self.height
 
-    def perimeter(self):
-        # YOUR CODE HERE
-        pass
+    def perimeter(self) -> float:
+        return 2 * (self.width + self.height)
 
-    def is_square(self):
-        # YOUR CODE HERE
-        pass
+    def is_square(self) -> bool:
+        return self.width == self.height
 
     @staticmethod
-    def validate(width, height):
-        # YOUR CODE HERE
-        pass
+    def validate(width: float, height: float) -> bool:
+        return width > 0 and height > 0
 
     @staticmethod
-    def from_area_and_ratio(area, ratio):
-        # YOUR CODE HERE
-        pass
+    def from_area_and_ratio(area: float, ratio: float):
+        height = sqrt(area / ratio)
+        width = height * ratio
+        return Rectangle(height, width)
 
     def __str__(self):
-        # YOUR CODE HERE
-        pass
+        return f"Rectangle(width={self.width}, height={self.height})"
 
     def __eq__(self, other):
-        # YOUR CODE HERE
-        pass
+        return self.area() == other.area()
 
-    def __lt__(self, other):
-        # YOUR CODE HERE
-        pass
+    def __lt__(self, other) -> bool:
+        return self.area() < other.area()
 
     def __add__(self, other):
-        # YOUR CODE HERE
-        pass
+        new_width = self.width + other.width
+        new_height = self.height + other.height
+        return Rectangle(new_width, new_height)
