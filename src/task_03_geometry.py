@@ -1,6 +1,7 @@
 # Concepts: @staticmethod, __str__, __eq__, __lt__, __add__
 
 from math import sqrt
+import math
 
 
 class Rectangle:
@@ -55,43 +56,48 @@ class Rectangle:
     """
 
     def __init__(self, width, height):
-        # YOUR CODE HERE
-        pass
-
-    def area(self):
-        # YOUR CODE HERE
-        pass
-
-    def perimeter(self):
-        # YOUR CODE HERE
-        pass
-
-    def is_square(self):
-        # YOUR CODE HERE
-        pass
+        # You must validate before setting attributes!
+        if not self.validate(width, height):
+            raise ValueError("Width and height must be positive")
+        self.width = width
+        self.height = height
 
     @staticmethod
     def validate(width, height):
-        # YOUR CODE HERE
-        pass
+        return width > 0 and height > 0
 
-    @staticmethod
-    def from_area_and_ratio(area, ratio):
-        # YOUR CODE HERE
-        pass
+    def area(self):
+        return self.width * self.height
+
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+
+    def is_square(self):
+        return self.width == self.height
+
+    @classmethod
+    def from_area_and_ratio(cls, area, ratio):
+        if area <= 0 or ratio <= 0:
+            raise ValueError("Area and ratio must be positive.")
+
+        height = (area / ratio) ** 0.5
+        width = height * ratio
+
+        return cls(width, height)
 
     def __str__(self):
-        # YOUR CODE HERE
-        pass
+        return f"Rectangle(width={self.width}, height={self.height})"
 
     def __eq__(self, other):
-        # YOUR CODE HERE
-        pass
+        if not isinstance(other, Rectangle):
+            return NotImplemented
+        return self.area() == other.area()
 
     def __lt__(self, other):
-        # YOUR CODE HERE
-        pass
+        if not isinstance(other, Rectangle):
+            return NotImplemented
+        return self.area() < other.area()
 
     def __add__(self, other):
-        # YOUR CODE HERE
-        pass
+
+        return Rectangle(self.width + other.width, self.height + other.height)

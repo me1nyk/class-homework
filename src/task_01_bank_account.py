@@ -37,25 +37,29 @@ class BankAccount:
     """
 
     def __init__(self, owner, balance=0):
-        # YOUR CODE HERE
-        pass
+        self.owner = owner
+        self.balance = balance
+        self.transactions = []
 
     def deposit(self, amount):
-        # YOUR CODE HERE
-        pass
+        if amount <= 0:
+            raise ValueError("Amount must be positive")
+        self.balance += amount
+        self.transactions.append(amount)
 
     def withdraw(self, amount):
-        # YOUR CODE HERE
-        pass
+        if amount <= 0:
+            raise ValueError("Amount must be positive")
+        if amount > self.balance:
+            raise ValueError("Insufficient funds")
+        self.balance -= amount
+        self.transactions.append(-amount)
 
     def get_transaction_count(self):
-        # YOUR CODE HERE
-        pass
+        return len(self.transactions)
 
     def get_balance(self):
-        # YOUR CODE HERE
-        pass
+        return self.balance
 
     def __str__(self):
-        # YOUR CODE HERE
-        pass
+        return f"Account[owner={self.owner}, balance={self.balance}]"
