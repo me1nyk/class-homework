@@ -55,42 +55,52 @@ class Student:
     student_count = 0
 
     def __init__(self, name, grades=None):
-        # YOUR CODE HERE
-        pass
+        self.name = name
+        self.grades = grades if grades is not None else []
+        Student.student_count += 1
 
     def add_grade(self, grade):
-        # YOUR CODE HERE
-        pass
+        if not (0 <= grade <= 100):
+            raise ValueError("Grade must be between 0 and 100")
+        self.grades.append(float(grade))
 
     def average(self):
-        # YOUR CODE HERE
-        pass
+        if not self.grades:
+            return 0.0
+        return sum(self.grades) / len(self.grades)
 
     def is_passing(self):
-        # YOUR CODE HERE
-        pass
+        return self.average() >= 60
 
     @classmethod
     def get_count(cls):
-        # YOUR CODE HERE
-        pass
+        return cls.student_count
 
     @staticmethod
     def letter_grade(score):
-        # YOUR CODE HERE
-        pass
+        if score >= 90:
+            return "A"
+        elif score >= 75:
+            return "B"
+        elif score >= 60:
+            return "C"
+        else:
+            return "F"
 
     def __str__(self):
-        # YOUR CODE HERE
-        pass
+        avg = round(self.average(), 1)
+        passing = self.is_passing()
+        return f"Student[{self.name}, avg={avg}, passing={passing}]"
 
     def __eq__(self, other):
-        # YOUR CODE HERE
-        pass
+        if not isinstance(other, Student):
+            return NotImplemented
+        return self.average() == other.average()
 
     def __lt__(self, other):
-        # YOUR CODE HERE
-        pass
+        if not isinstance(other, Student):
+            return NotImplemented
+        return self.average() < other.average()
 
 
 class StudentRegistry:
@@ -128,30 +138,29 @@ class StudentRegistry:
     """
 
     def __init__(self):
-        # YOUR CODE HERE
-        pass
+        self.students = []
 
     def add_student(self, student):
-        # YOUR CODE HERE
-        pass
+        self.students.append(student)
 
     def get_top_student(self):
-        # YOUR CODE HERE
-        pass
+        if not self.students:
+            return None
+        return max(self.students, key=lambda s: s.average())
 
     def get_passing_students(self):
-        # YOUR CODE HERE
-        pass
+        return [s for s in self.students if s.is_passing()]
 
     def get_sorted_students(self):
-        # YOUR CODE HERE
-        pass
+        return sorted(self.students, key=lambda s: s.average(), reverse=True)
 
     def __len__(self):
-        # YOUR CODE HERE
-        pass
+        return len(self.students)
 
     @classmethod
     def from_names(cls, names):
-        # YOUR CODE HERE
-        pass
+        registry = cls()
+        for name in names:
+            new_student = Student(name)
+            registry.add_student(new_student)
+        return registry
