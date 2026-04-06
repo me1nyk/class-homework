@@ -1,6 +1,7 @@
 # Concepts: @staticmethod, __str__, __eq__, __lt__, __add__
 
 from math import sqrt
+from xmlrpc.client import Boolean
 
 
 class Rectangle:
@@ -56,42 +57,60 @@ class Rectangle:
 
     def __init__(self, width, height):
         # YOUR CODE HERE
-        pass
+        if width <= 0 or height <= 0:
+            raise ValueError("Width and height must be positive")
+        self.width = width
+        self.height = height
 
     def area(self):
         # YOUR CODE HERE
-        pass
+        return self.height * self.width
 
     def perimeter(self):
         # YOUR CODE HERE
-        pass
+        return 2 * (self.height + self.width)
 
     def is_square(self):
         # YOUR CODE HERE
-        pass
+        if self.width == self.height:
+            return True
+        else:
+            return False
 
     @staticmethod
     def validate(width, height):
         # YOUR CODE HERE
-        pass
+        if width > 0 and height > 0:
+            return True
+        else:
+            return False
 
     @staticmethod
     def from_area_and_ratio(area, ratio):
         # YOUR CODE HERE
-        pass
+        height = sqrt(area / ratio)
+        width = height * ratio
+        return Rectangle(height,width)
 
     def __str__(self):
         # YOUR CODE HERE
-        pass
+        return f"Rectangle(width={self.width}, height={self.height})"
 
     def __eq__(self, other):
         # YOUR CODE HERE
-        pass
+        if not isinstance(self, Rectangle):
+            return False
+
+        return self.width * self.height == other.width * other.height
 
     def __lt__(self, other):
         # YOUR CODE HERE
-        pass
+        if not isinstance(self, Rectangle):
+            return False
+        return self.width * self.height < other.width * other.height
 
     def __add__(self, other):
         # YOUR CODE HERE
-        pass
+        new_width = self.width + other.width
+        new_height = self.height + other.height
+        return Rectangle(new_width,new_height)
